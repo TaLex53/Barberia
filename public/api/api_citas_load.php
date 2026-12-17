@@ -45,8 +45,15 @@ try {
         WHERE c.fecha_cita BETWEEN :start AND :end
     ";
 
+    $params = ['start' => $startDate, 'end' => $endDate];
+
+    if (isset($_SESSION['role']) && $_SESSION['role'] === 'barbero' && isset($_SESSION['barbero_id'])) {
+        $sql .= " AND c.barbero_id = :barbero_id";
+        $params['barbero_id'] = $_SESSION['barbero_id'];
+    }
+
     $stmt = $pdo->prepare($sql);
-    $stmt->execute(['start' => $startDate, 'end' => $endDate]);
+    $stmt->execute($params);
     $citas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     $events = [];

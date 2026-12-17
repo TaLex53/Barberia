@@ -296,7 +296,7 @@
                     class="text-gradient italic drop-shadow-md">Profesionales</span></h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
             <!-- Nicolás Cerda -->
             <div
                 class="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-2xl overflow-hidden hover:bg-white/[0.04] hover:border-white/20 hover:shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:-translate-y-2 transition-all duration-500 group flex flex-col relative">
@@ -327,22 +327,22 @@
                 </div>
             </div>
 
-            <!-- Jorge Valenzuela -->
+            <!-- Javier Moreno -->
             <div
                 class="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-2xl overflow-hidden hover:bg-white/[0.04] hover:border-white/20 hover:shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:-translate-y-2 transition-all duration-500 group flex flex-col relative">
                 <div class="aspect-[4/5] w-full relative overflow-hidden border-b border-white/5 bg-[#1a1a1a]">
-                    <img src="assets/img/valen.webp" alt="Jorge Valenzuela"
+                    <img src="assets/img/javier_barbero.jfif" alt="Javier Moreno"
                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                 </div>
                 <div class="p-6 flex flex-col flex-1 text-center">
-                    <h3 class="text-2xl font-heading text-white uppercase tracking-tight mb-2">Jorge Valenzuela</h3>
+                    <h3 class="text-2xl font-heading text-white uppercase tracking-tight mb-2">Javier Moreno</h3>
                     <p class="text-slate-400 text-xs font-light leading-relaxed mb-6">Fades y diseños freestyle.</p>
                     <div class="mt-auto space-y-4">
                         <a href="reserva" target="_blank"
                             class="w-full py-3 border border-white/20 rounded-xl text-white text-xs font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-all block">
                             Agendar
                         </a>
-                        <a href="https://www.instagram.com/valenzuelacutz_" target="_blank" rel="noopener noreferrer"
+                        <a href="https://www.instagram.com/javi.cutz14" target="_blank" rel="noopener noreferrer"
                             class="flex items-center justify-center gap-2 text-slate-500 hover:text-white transition-colors text-xs font-medium">
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round">
@@ -350,7 +350,7 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                             </svg>
-                            @valenzuelacutz_
+                            @javi.cutz14
                         </a>
                     </div>
                 </div>
@@ -382,6 +382,35 @@
                                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                             </svg>
                             @enyabeauty.cl
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- José Vidal -->
+            <div
+                class="bg-white/[0.02] backdrop-blur-xl border border-white/5 rounded-2xl overflow-hidden hover:bg-white/[0.04] hover:border-white/20 hover:shadow-[0_0_40px_rgba(255,255,255,0.1)] hover:-translate-y-2 transition-all duration-500 group flex flex-col relative">
+                <div class="aspect-[4/5] w-full relative overflow-hidden border-b border-white/5 bg-[#1a1a1a]">
+                    <img src="assets/img/jose_barbero.jfif" alt="José Vidal"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="p-6 flex flex-col flex-1 text-center">
+                    <h3 class="text-2xl font-heading text-white uppercase tracking-tight mb-2">José Vidal</h3>
+                    <p class="text-slate-400 text-xs font-light leading-relaxed mb-6">Barbería cortes de hombre</p>
+                    <div class="mt-auto space-y-4">
+                        <a href="reserva" target="_blank"
+                            class="w-full py-3 border border-white/20 rounded-xl text-white text-xs font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-all block">
+                            Agendar
+                        </a>
+                        <a href="https://www.instagram.com/caceres_barber10" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center justify-center gap-2 text-slate-500 hover:text-white transition-colors text-xs font-medium">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            @caceres_barber10
                         </a>
                     </div>
                 </div>

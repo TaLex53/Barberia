@@ -13,48 +13,90 @@ try {
     $horarios = $pdo->query("SELECT id, hora, turno FROM horarios ORDER BY hora ASC")->fetchAll();
 } catch (PDOException $e) {
     // Manejo básico
-    $barberos = []; $servicios = []; $horarios = [];
+    $barberos = [];
+    $servicios = [];
+    $horarios = [];
 }
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Citas y Calendario | Cut Level</title>
     <link rel="icon" type="image/png" href="../assets/img/favicon.png" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
+
     <!-- FullCalendar CSS/JS -->
     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
     <script src='https://cdn.jsdelivr.net/npm/@fullcalendar/core@6.1.10/locales/es.global.min.js'></script>
 
     <style>
-        body { font-family: 'Montserrat', sans-serif; }
-        .font-heading { font-family: 'Bebas Neue', cursive; letter-spacing: 0.02em; }
-        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #000000; }
-        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #555555; }
-        
-        .sidebar-collapsed { width: 5rem !important; }
-        .sidebar-collapsed .sidebar-text, 
-        .sidebar-collapsed .user-info, 
-        .sidebar-collapsed .logo-text { display: none; }
-        .sidebar-collapsed nav a, 
-        .sidebar-collapsed .logout-btn { justify-content: center; padding-left: 0; padding-right: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .font-heading {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 0.02em;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555555;
+        }
+
+        .sidebar-collapsed {
+            width: 5rem !important;
+        }
+
+        .sidebar-collapsed .sidebar-text,
+        .sidebar-collapsed .user-info,
+        .sidebar-collapsed .logo-text {
+            display: none;
+        }
+
+        .sidebar-collapsed nav a,
+        .sidebar-collapsed .logout-btn {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
         .sidebar-collapsed nav a .material-symbols-outlined,
-        .sidebar-collapsed .logout-btn .material-symbols-outlined { margin: 0; }
+        .sidebar-collapsed .logout-btn .material-symbols-outlined {
+            margin: 0;
+        }
 
         /* FullCalendar Custom Overrides for Dark Theme */
         :root {
             --fc-page-bg-color: transparent;
             --fc-neutral-bg-color: #0a0a0a;
-            --fc-neutral-text-color: #94a3b8; /* slate-400 */
+            --fc-neutral-text-color: #94a3b8;
+            /* slate-400 */
             --fc-border-color: rgba(255, 255, 255, 0.05);
             --fc-button-text-color: #fff;
             --fc-button-bg-color: rgba(255, 255, 255, 0.1);
@@ -64,44 +106,112 @@ try {
             --fc-button-active-bg-color: #fff;
             --fc-button-active-border-color: #fff;
             --fc-button-active-text-color: #000;
-            --fc-event-bg-color: rgba(255,255,255,0.1);
-            --fc-event-border-color: rgba(255,255,255,0.2);
+            --fc-event-bg-color: rgba(255, 255, 255, 0.1);
+            --fc-event-border-color: rgba(255, 255, 255, 0.2);
             --fc-event-text-color: #fff;
-            --fc-today-bg-color: rgba(255,255,255,0.02);
-            --fc-list-event-hover-bg-color: rgba(255,255,255,0.05);
+            --fc-today-bg-color: rgba(255, 255, 255, 0.02);
+            --fc-list-event-hover-bg-color: rgba(255, 255, 255, 0.05);
         }
-        .fc-theme-standard .fc-scrollgrid { border: 1px solid var(--fc-border-color); }
-        .fc-theme-standard td, .fc-theme-standard th { border: 1px solid var(--fc-border-color); }
-        .fc .fc-toolbar-title { font-family: 'Bebas Neue', cursive; font-size: 1.5rem; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; }
-        .fc .fc-button { border-radius: 0.5rem; font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.5rem 1rem; }
-        .fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { color: #000 !important; }
-        .fc .fc-col-header-cell-cushion { color: #fff; padding: 0.5rem; }
-        .fc .fc-daygrid-day-number { color: #94a3b8; font-weight: 600; padding: 0.5rem; }
-        .fc-daygrid-event { padding: 2px 4px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-        .fc-timegrid-event { border-radius: 4px; font-size: 0.70rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none !important; }
-        .fc-timegrid-event .fc-event-main { padding: 2px 4px; display: flex; flex-direction: column; overflow: hidden; line-height: 1.1; }
-        .fc-event:hover { opacity: 0.9; transform: scale(1.02); z-index: 50 !important; }
-        
+
+        .fc-theme-standard .fc-scrollgrid {
+            border: 1px solid var(--fc-border-color);
+        }
+
+        .fc-theme-standard td,
+        .fc-theme-standard th {
+            border: 1px solid var(--fc-border-color);
+        }
+
+        .fc .fc-toolbar-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .fc .fc-button {
+            border-radius: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.5rem 1rem;
+        }
+
+        .fc .fc-button-primary:not(:disabled).fc-button-active,
+        .fc .fc-button-primary:not(:disabled):active {
+            color: #000 !important;
+        }
+
+        .fc .fc-col-header-cell-cushion {
+            color: #fff;
+            padding: 0.5rem;
+        }
+
+        .fc .fc-daygrid-day-number {
+            color: #94a3b8;
+            font-weight: 600;
+            padding: 0.5rem;
+        }
+
+        .fc-daygrid-event {
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .fc-timegrid-event {
+            border-radius: 4px;
+            font-size: 0.70rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none !important;
+        }
+
+        .fc-timegrid-event .fc-event-main {
+            padding: 2px 4px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            line-height: 1.1;
+        }
+
+        .fc-event:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+            z-index: 50 !important;
+        }
+
         /* Mobile Calendar Responsiveness */
         @media (max-width: 768px) {
             .fc .fc-header-toolbar {
                 flex-direction: column;
                 gap: 1rem;
             }
+
             .fc .fc-toolbar-chunk {
                 display: flex;
                 flex-wrap: wrap;
                 justify-content: center;
                 gap: 0.5rem;
             }
+
             .fc .fc-button-group {
                 flex-wrap: wrap;
                 justify-content: center;
             }
+
             .fc .fc-button {
                 font-size: 0.65rem;
                 padding: 0.4rem 0.5rem;
             }
+
             .fc .fc-toolbar-title {
                 font-size: 1.2rem;
                 text-align: center;
@@ -109,54 +219,69 @@ try {
         }
     </style>
 </head>
+
 <body class="bg-[#050505] text-slate-100 h-screen overflow-hidden flex selection:bg-white selection:text-black">
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="hidden md:flex w-64 bg-[#0a0a0a] border-r border-white/5 flex-col flex-shrink-0 relative z-20 transition-all duration-300">
+    <aside id="sidebar"
+        class="hidden md:flex w-64 bg-[#0a0a0a] border-r border-white/5 flex-col flex-shrink-0 relative z-20 transition-all duration-300">
         <!-- Logo -->
         <div class="h-20 flex items-center justify-center border-b border-white/5 px-4 overflow-hidden">
             <a href="dashboard" class="flex items-center justify-center w-full">
-                <img src="../assets/img/cutlevel.png" class="h-10 w-auto max-w-full object-contain transition-all duration-300 logo-img" alt="Logo">
+                <img src="../assets/img/cutlevel.png"
+                    class="h-10 w-auto max-w-full object-contain transition-all duration-300 logo-img" alt="Logo">
             </a>
         </div>
 
         <!-- User Info -->
         <div class="p-6 border-b border-white/5 user-info">
             <p class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold mb-1">Bienvenido!</p>
-            <p class="text-sm font-semibold text-white truncate"><?php echo htmlspecialchars(ucfirst($_SESSION['username'] ?? 'Admin')); ?></p>
+            <p class="text-sm font-semibold text-white truncate">
+                <?php echo htmlspecialchars(ucfirst($_SESSION['username'] ?? 'Admin')); ?></p>
         </div>
 
         <!-- Navigation -->
         <nav class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
-            <a href="dashboard" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
-                <span class="material-symbols-outlined text-[18px]">home</span>
-                <span class="sidebar-text">Inicio</span>
-            </a>
-            <a href="citas" class="flex items-center gap-3 px-4 py-3 bg-white text-black rounded-xl font-bold text-xs uppercase tracking-[0.1em] shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all">
+            <?php if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'barbero'): ?>
+                <a href="dashboard"
+                    class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
+                    <span class="material-symbols-outlined text-[18px]">home</span>
+                    <span class="sidebar-text">Inicio</span>
+                </a>
+            <?php endif; ?>
+            <a href="citas"
+                class="flex items-center gap-3 px-4 py-3 bg-white text-black rounded-xl font-bold text-xs uppercase tracking-[0.1em] shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all">
                 <span class="material-symbols-outlined text-[18px]">event_note</span>
                 <span class="sidebar-text">Citas</span>
             </a>
-            <a href="servicios" class="nav-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
-                <span class="material-symbols-outlined text-[18px]">design_services</span>
-                <span class="sidebar-text">Servicios</span>
-            </a>
-            <a href="reportes" class="nav-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
-                <span class="material-symbols-outlined text-[18px]">bar_chart</span>
-                <span class="sidebar-text">Reportes</span>
-            </a>
-            <a href="barberos" class="nav-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
-                <span class="material-symbols-outlined text-[18px]">content_cut</span>
-                <span class="sidebar-text">Barberos</span>
-            </a>
-            <a href="horarios" class="nav-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
-                <span class="material-symbols-outlined text-[18px]">schedule</span>
-                <span class="sidebar-text">Horarios</span>
-            </a>
+            <?php if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'barbero'): ?>
+                <a href="servicios"
+                    class="nav-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
+                    <span class="material-symbols-outlined text-[18px]">design_services</span>
+                    <span class="sidebar-text">Servicios</span>
+                </a>
+                <a href="reportes"
+                    class="nav-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
+                    <span class="material-symbols-outlined text-[18px]">bar_chart</span>
+                    <span class="sidebar-text">Reportes</span>
+                </a>
+                <a href="barberos"
+                    class="nav-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
+                    <span class="material-symbols-outlined text-[18px]">content_cut</span>
+                    <span class="sidebar-text">Barberos</span>
+                </a>
+                <a href="horarios"
+                    class="nav-item flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
+                    <span class="material-symbols-outlined text-[18px]">schedule</span>
+                    <span class="sidebar-text">Horarios</span>
+                </a>
+            <?php endif; ?>
         </nav>
 
         <!-- Logout -->
         <div class="p-4 border-t border-white/5">
-            <a href="logout" class="logout-btn flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-red-500/10 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
+            <a href="logout"
+                class="logout-btn flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-red-500/10 rounded-xl font-semibold text-xs uppercase tracking-[0.1em] transition-all">
                 <span class="material-symbols-outlined text-[18px]">logout</span>
                 <span class="sidebar-text">Salir</span>
             </a>
@@ -166,13 +291,16 @@ try {
     <!-- Main Content -->
     <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
         <!-- Topbar -->
-        <header class="h-20 bg-[#0a0a0a] border-b border-white/5 flex items-center justify-between px-8 flex-shrink-0 relative z-10">
+        <header
+            class="h-20 bg-[#0a0a0a] border-b border-white/5 flex items-center justify-between px-8 flex-shrink-0 relative z-10">
             <div class="flex items-center gap-4">
                 <button id="sidebarToggle" class="hidden md:block text-slate-400 hover:text-white transition-colors">
                     <span class="material-symbols-outlined">menu</span>
                 </button>
                 <a href="dashboard" class="block">
-                    <h1 class="text-2xl font-heading uppercase tracking-widest text-white mt-1 hover:text-slate-300 transition-colors">Citas</h1>
+                    <h1
+                        class="text-2xl font-heading uppercase tracking-widest text-white mt-1 hover:text-slate-300 transition-colors">
+                        Citas</h1>
                 </a>
             </div>
             <!-- Mobile Menu Button on the right -->
@@ -183,19 +311,23 @@ try {
 
         <!-- Content Area -->
         <div class="flex-1 overflow-y-auto p-4 md:p-8 pb-24 md:pb-8 relative">
-            
+
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
                 <h2 class="text-3xl font-heading uppercase tracking-widest text-white">Calendario de Citas</h2>
                 <div class="flex items-center gap-3">
-                    <button id="btnNuevaCita" class="bg-white text-black px-5 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-[0.1em] hover:bg-slate-200 transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.15)]">
-                        <span class="material-symbols-outlined text-[16px]">add</span>
-                        Agendar Cita
-                    </button>
+                    <?php if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'barbero'): ?>
+                        <button id="btnNuevaCita"
+                            class="bg-white text-black px-5 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-[0.1em] hover:bg-slate-200 transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.15)]">
+                            <span class="material-symbols-outlined text-[16px]">add</span>
+                            Agendar Cita
+                        </button>
+                    <?php endif; ?>
                 </div>
             </div>
 
             <!-- Calendar Container -->
-            <div class="bg-[#0a0a0a] border border-white/5 rounded-2xl p-4 md:p-6 shadow-xl w-full h-[calc(100vh-220px)] min-h-[500px]">
+            <div
+                class="bg-[#0a0a0a] border border-white/5 rounded-2xl p-4 md:p-6 shadow-xl w-full h-[calc(100vh-220px)] min-h-[500px]">
                 <div id="calendar" class="w-full h-full"></div>
             </div>
 
@@ -203,54 +335,76 @@ try {
     </main>
 
     <!-- Modal Form (Nueva Cita) -->
-    <div id="citaModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300 overflow-y-auto p-4">
-        <div class="bg-[#0a0a0a] border border-white/10 rounded-2xl w-full max-w-4xl p-6 shadow-2xl transform scale-95 transition-transform duration-300 my-auto">
+    <div id="citaModal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300 overflow-y-auto p-4">
+        <div
+            class="bg-[#0a0a0a] border border-white/10 rounded-2xl w-full max-w-4xl p-6 shadow-2xl transform scale-95 transition-transform duration-300 my-auto">
             <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
                 <h3 class="text-2xl font-heading text-white tracking-widest uppercase">Agendar Nueva Cita</h3>
-                <button id="btnCerrarCita" class="text-slate-500 hover:text-white transition-colors bg-white/5 p-2 rounded-lg">
+                <button id="btnCerrarCita"
+                    class="text-slate-500 hover:text-white transition-colors bg-white/5 p-2 rounded-lg">
                     <span class="material-symbols-outlined">close</span>
                 </button>
             </div>
-            
+
             <form id="formCita" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                
+
                 <!-- Datos del Cliente -->
                 <div class="space-y-4">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-emerald-400">person</span> 
+                        <span class="material-symbols-outlined text-emerald-400">person</span>
                         Datos del Cliente
                     </h4>
-                    
+
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Nombre *</label>
-                            <input type="text" id="clienteNombre" required class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Nombre
+                                *</label>
+                            <input type="text" id="clienteNombre" required
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Apellido *</label>
-                            <input type="text" id="clienteApellido" required class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Apellido
+                                *</label>
+                            <input type="text" id="clienteApellido" required
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Email *</label>
-                            <input type="email" id="clienteEmail" required class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Email
+                                *</label>
+                            <input type="email" id="clienteEmail" required
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Teléfono *</label>
-                            <input type="tel" id="clienteTelefono" required placeholder="+56 9 1234 5678" oninput="formatChileanPhone(this)" class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Teléfono
+                                *</label>
+                            <input type="tel" id="clienteTelefono" required placeholder="+56 9 1234 5678"
+                                oninput="formatChileanPhone(this)"
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">RUT (Opcional)</label>
-                            <input type="text" id="clienteRut" class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">RUT
+                                (Opcional)</label>
+                            <input type="text" id="clienteRut"
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Nacimiento (Opcional)</label>
-                            <input type="date" id="clienteNacimiento" class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Nacimiento
+                                (Opcional)</label>
+                            <input type="date" id="clienteNacimiento"
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors">
                         </div>
                     </div>
                 </div>
@@ -258,26 +412,34 @@ try {
                 <!-- Detalles de la Cita -->
                 <div class="space-y-4">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-amber-400">content_cut</span> 
+                        <span class="material-symbols-outlined text-amber-400">content_cut</span>
                         Detalles de la Cita
                     </h4>
-                    
+
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Barbero *</label>
-                            <select id="citaBarbero" required class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors appearance-none cursor-pointer">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Barbero
+                                *</label>
+                            <select id="citaBarbero" required
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors appearance-none cursor-pointer">
                                 <option value="" disabled selected>Seleccione...</option>
-                                <?php foreach($barberos as $b): ?>
-                                    <option value="<?= $b['id'] ?>"><?= htmlspecialchars($b['nombre'] . ' ' . $b['apellido']) ?></option>
+                                <?php foreach ($barberos as $b): ?>
+                                    <option value="<?= $b['id'] ?>">
+                                        <?= htmlspecialchars($b['nombre'] . ' ' . $b['apellido']) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Servicio *</label>
-                            <select id="citaServicio" required class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors appearance-none cursor-pointer">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Servicio
+                                *</label>
+                            <select id="citaServicio" required
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors appearance-none cursor-pointer">
                                 <option value="" disabled selected>Seleccione...</option>
-                                <?php foreach($servicios as $s): ?>
-                                    <option value="<?= $s['id'] ?>"><?= htmlspecialchars($s['nombre']) ?> ($<?= number_format($s['precio'], 0, ',', '.') ?>)</option>
+                                <?php foreach ($servicios as $s): ?>
+                                    <option value="<?= $s['id'] ?>"><?= htmlspecialchars($s['nombre']) ?>
+                                        ($<?= number_format($s['precio'], 0, ',', '.') ?>)</option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -285,43 +447,55 @@ try {
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Fecha de Cita *</label>
-                            <input type="date" id="citaFecha" required class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors cursor-pointer">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Fecha
+                                de Cita *</label>
+                            <input type="date" id="citaFecha" required
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors cursor-pointer">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Hora *</label>
-                            <select id="citaHora" required class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors appearance-none cursor-pointer">
+                            <label
+                                class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Hora
+                                *</label>
+                            <select id="citaHora" required
+                                class="w-full bg-black border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors appearance-none cursor-pointer">
                                 <option value="" disabled selected>Seleccione...</option>
-                                <?php 
+                                <?php
                                 $currentTurno = '';
-                                foreach($horarios as $h): 
-                                    if($currentTurno != $h['turno']) {
-                                        if($currentTurno != '') echo '</optgroup>';
-                                        echo '<optgroup label="'.$h['turno'].'" class="text-slate-400 uppercase text-xs">';
+                                foreach ($horarios as $h):
+                                    if ($currentTurno != $h['turno']) {
+                                        if ($currentTurno != '')
+                                            echo '</optgroup>';
+                                        echo '<optgroup label="' . $h['turno'] . '" class="text-slate-400 uppercase text-xs">';
                                         $currentTurno = $h['turno'];
                                     }
                                     $timeObj = DateTime::createFromFormat('H:i:s', $h['hora']);
                                     $timeStr = $timeObj->format('h:i A');
-                                ?>
+                                    ?>
                                     <option value="<?= $h['id'] ?>"><?= $timeStr ?></option>
-                                <?php endforeach; 
-                                if($currentTurno != '') echo '</optgroup>';
+                                <?php endforeach;
+                                if ($currentTurno != '')
+                                    echo '</optgroup>';
                                 ?>
                             </select>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Observaciones</label>
-                        <textarea id="clienteObservaciones" rows="3" placeholder="Escribe aquí información relevante..." class="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/30 transition-colors resize-none"></textarea>
+                        <label
+                            class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Observaciones</label>
+                        <textarea id="clienteObservaciones" rows="3" placeholder="Escribe aquí información relevante..."
+                            class="w-full bg-black border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/30 transition-colors resize-none"></textarea>
                     </div>
                 </div>
 
                 <div class="md:col-span-2 pt-4 border-t border-white/10 flex justify-between items-center">
                     <div id="modalStatus" class="text-xs font-bold uppercase tracking-wider"></div>
                     <div class="flex gap-3">
-                        <button type="button" id="btnCancelarCita" class="px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-xl transition-colors">Cancelar</button>
-                        <button type="submit" id="btnGuardarCita" class="bg-white text-black px-8 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-slate-200 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.15)]">Agendar</button>
+                        <button type="button" id="btnCancelarCita"
+                            class="px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-xl transition-colors">Cancelar</button>
+                        <button type="submit" id="btnGuardarCita"
+                            class="bg-white text-black px-8 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-slate-200 transition-colors shadow-[0_0_15px_rgba(255,255,255,0.15)]">Agendar</button>
                     </div>
                 </div>
             </form>
@@ -332,7 +506,7 @@ try {
         function formatChileanPhone(input) {
             let value = input.value.replace(/\D/g, ''); // Keep only digits
             if (value.length > 11) value = value.substring(0, 11); // max 11 digits (56 9 XXXX XXXX)
-            
+
             // Auto format
             let formatted = '';
             if (value.length > 0) {
@@ -340,7 +514,7 @@ try {
                 if (value.startsWith('9')) value = '56' + value;
                 // If they type something else and it doesn't start with 56, prepend it
                 else if (!value.startsWith('5') && value.length > 0) value = '569' + value;
-                
+
                 formatted = '+' + value.substring(0, 2);
             }
             if (value.length > 2) {
@@ -373,7 +547,7 @@ try {
 
         // FullCalendar Setup
         let calendar;
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             var calendarEl = document.getElementById('calendar');
             calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'timeGridDay',
@@ -407,14 +581,14 @@ try {
                 editable: false,
                 dayMaxEvents: true, // allow "more" link when too many events
                 events: '../api/api_citas_load.php', // Load events from our API
-                dateClick: function(info) {
+                dateClick: function (info) {
                     // Open modal pre-filling the date
                     document.getElementById('citaFecha').value = info.dateStr;
                     openModal();
                 },
-                eventClick: function(info) {
+                eventClick: function (info) {
                     const props = info.event.extendedProps;
-                    
+
                     const optionsDate = { weekday: 'long', day: '2-digit', month: 'long' };
                     const dateStr = info.event.start.toLocaleDateString('es-ES', optionsDate);
                     const startTime = info.event.start.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
@@ -501,18 +675,18 @@ try {
             document.getElementById('citaFecha').value = today;
             openModal();
         });
-        
+
         btnCerrar.addEventListener('click', closeModal);
         btnCancelar.addEventListener('click', closeModal);
 
         // Submitting Form via AJAX
-        formCita.addEventListener('submit', function(e) {
+        formCita.addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             const btnGuardar = document.getElementById('btnGuardarCita');
             btnGuardar.disabled = true;
             btnGuardar.innerHTML = 'Guardando...';
-            
+
             const data = {
                 nombre: document.getElementById('clienteNombre').value,
                 apellido: document.getElementById('clienteApellido').value,
@@ -532,27 +706,27 @@ try {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
             })
-            .then(res => res.json())
-            .then(res => {
-                if (res.success) {
-                    modalStatus.innerHTML = '<span class="text-emerald-400 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">check_circle</span> Cita guardada</span>';
-                    calendar.refetchEvents(); // Reload calendar
-                    setTimeout(closeModal, 1500);
-                } else {
-                    modalStatus.innerHTML = `<span class="text-red-500 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">error</span> ${res.error}</span>`;
-                }
-            })
-            .catch(err => {
-                modalStatus.innerHTML = '<span class="text-red-500 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">error</span> Error de conexión</span>';
-            })
-            .finally(() => {
-                btnGuardar.disabled = false;
-                btnGuardar.innerHTML = 'Agendar';
-            });
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        modalStatus.innerHTML = '<span class="text-emerald-400 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">check_circle</span> Cita guardada</span>';
+                        calendar.refetchEvents(); // Reload calendar
+                        setTimeout(closeModal, 1500);
+                    } else {
+                        modalStatus.innerHTML = `<span class="text-red-500 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">error</span> ${res.error}</span>`;
+                    }
+                })
+                .catch(err => {
+                    modalStatus.innerHTML = '<span class="text-red-500 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">error</span> Error de conexión</span>';
+                })
+                .finally(() => {
+                    btnGuardar.disabled = false;
+                    btnGuardar.innerHTML = 'Agendar';
+                });
         });
 
         // Global function to change status
-        window.cambiarEstadoCita = function(id, estado) {
+        window.cambiarEstadoCita = function (id, estado) {
             Swal.fire({
                 title: 'Actualizando...',
                 background: '#111',
@@ -566,29 +740,31 @@ try {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ id: id, estado: estado })
             })
-            .then(res => res.json())
-            .then(res => {
-                if(res.success) {
-                    Swal.fire({
-                        title: 'Actualizado',
-                        icon: 'success',
-                        background: '#111',
-                        color: '#fff',
-                        timer: 1000,
-                        showConfirmButton: false
-                    });
-                    calendar.refetchEvents(); // Recargar calendario para actualizar colores
-                } else {
-                    Swal.fire('Error', res.error, 'error');
-                }
-            })
-            .catch(() => Swal.fire('Error', 'Error de conexión', 'error'));
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        Swal.fire({
+                            title: 'Actualizado',
+                            icon: 'success',
+                            background: '#111',
+                            color: '#fff',
+                            timer: 1000,
+                            showConfirmButton: false
+                        });
+                        calendar.refetchEvents(); // Recargar calendario para actualizar colores
+                    } else {
+                        Swal.fire('Error', res.error, 'error');
+                    }
+                })
+                .catch(() => Swal.fire('Error', 'Error de conexión', 'error'));
         };
 
     </script>
     <!-- Mobile App Footer Navigation -->
-    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#0a0a0a] border-t border-white/10 z-50 flex justify-around items-center h-16 px-2">
-        <a href="dashboard" class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
+    <nav
+        class="md:hidden fixed bottom-0 left-0 w-full bg-[#0a0a0a] border-t border-white/10 z-50 flex justify-around items-center h-16 px-2">
+        <a href="dashboard"
+            class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
             <span class="material-symbols-outlined text-[20px] mb-1">home</span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Inicio</span>
         </a>
@@ -596,19 +772,23 @@ try {
             <span class="material-symbols-outlined text-[20px] mb-1">event_note</span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Citas</span>
         </a>
-        <a href="servicios" class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
+        <a href="servicios"
+            class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
             <span class="material-symbols-outlined text-[20px] mb-1">design_services</span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Servicios</span>
         </a>
-        <a href="reportes" class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
+        <a href="reportes"
+            class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
             <span class="material-symbols-outlined text-[20px] mb-1">bar_chart</span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Reportes</span>
         </a>
-        <a href="barberos" class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
+        <a href="barberos"
+            class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
             <span class="material-symbols-outlined text-[20px] mb-1">content_cut</span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Staff</span>
         </a>
-        <a href="horarios" class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
+        <a href="horarios"
+            class="flex flex-col items-center justify-center w-full h-full text-slate-500 hover:text-white transition-colors">
             <span class="material-symbols-outlined text-[20px] mb-1">schedule</span>
             <span class="text-[9px] font-bold uppercase tracking-wider">Horario</span>
         </a>
@@ -657,4 +837,5 @@ try {
         }
     </script>
 </body>
+
 </html>

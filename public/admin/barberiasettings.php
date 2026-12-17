@@ -28,7 +28,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['logged_in'] = true;
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
-            header("Location: dashboard");
+            $_SESSION['role'] = $user['role'];
+            $_SESSION['barbero_id'] = $user['barbero_id'];
+            
+            if ($user['role'] === 'barbero') {
+                header("Location: citas");
+            } else {
+                header("Location: dashboard");
+            }
             exit;
         } else {
             $_SESSION['login_error'] = "Credenciales incorrectas.";

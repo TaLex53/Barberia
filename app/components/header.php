@@ -84,8 +84,11 @@
         /* Gradient text utility */
         .text-gradient {
             background: linear-gradient(to right, #94a3b8, #ffffff);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            padding-right: 0.25em;
+            margin-right: -0.25em;
         }
         /* Slow pulse for glows */
         @keyframes slowPulse {
